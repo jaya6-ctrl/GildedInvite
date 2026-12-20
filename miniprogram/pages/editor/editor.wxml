@@ -1,0 +1,57 @@
+<view class="desk">
+  <view class="empty" wx:if="{{!loaded}}">{{error || '正在展开请帖…'}}</view>
+  <block wx:else>
+    <view class="sample {{form.theme}}">
+      <image class="ribbon" src="/assets/silk.svg" mode="scaleToFill"/>
+      <view class="sample-names">{{form.reverse ? form.groom || '新郎' : form.bride || '新娘'}}　囍　{{form.reverse ? form.bride || '新娘' : form.groom || '新郎'}}</view>
+      <view class="sample-date">{{form.date || '良辰吉日'}}</view>
+    </view>
+    <view class="tabs">
+      <button wx:for="{{tabs}}" wx:key="*this" class="tab {{tab===index?'active':''}}" bindtap="tab" data-index="{{index}}">{{item}}</button>
+    </view>
+    <block wx:if="{{tab===0}}">
+      <button class="link" wx:if="{{source}}" bindtap="resetPeople" disabled="{{busy}}">换一对新人 · 清空原姓名和照片</button>
+      <label class="field" wx:for="{{upper}}" wx:key="0">
+        <text>{{item[1]}}</text><input data-key="{{item[0]}}" value="{{form[item[0]]}}" maxlength="{{item[2]}}" placeholder="{{item[3]}}" bindinput="change"/>
+      </label>
+      <view class="field"><text>封面左侧为新郎</text><switch color="#80232a" data-key="reverse" checked="{{form.reverse}}" bindchange="change"/></view>
+      <view class="field"><text>婚礼日期</text><picker mode="date" value="{{form.date}}" data-key="date" bindchange="change">{{form.date || '选择日期　›'}}</picker></view>
+      <label class="field" wx:for="{{location}}" wx:key="0">
+        <text>{{item[1]}}</text><input data-key="{{item[0]}}" value="{{form[item[0]]}}" maxlength="{{item[2]}}" placeholder="{{item[3]}}" bindinput="change"/>
+      </label>
+      <view class="hint">导航使用腾讯或高德地图的 GCJ-02 坐标。修改地址会清空旧坐标，留空时只显示复制地址。</view>
+      <view class="field"><text>接收赴宴回执</text><switch color="#80232a" data-key="rsvp" checked="{{form.rsvp}}" bindchange="change"/></view>
+      <view wx:if="{{form.rsvp}}" class="reply-example">
+        <rsvp-form preview="{{true}}" theme="{{form.theme}}" />
+      </view>
+    </block>
+    <block wx:elif="{{tab===1}}">
+      <view class="actions">
+        <button class="{{form.theme==='wine'?'primary':'outline'}}" data-value="wine" bindtap="theme">朱砂描金</button>
+        <button class="{{form.theme==='jade'?'primary jade':'outline'}}" data-value="jade" bindtap="theme">青玉花笺</button>
+      </view>
+      <label class="field" wx:for="{{writing}}" wx:key="0">
+        <text>{{item[1]}}</text><textarea auto-height data-key="{{item[0]}}" value="{{form[item[0]]}}" maxlength="{{item[2]}}" placeholder="{{item[3]}}" bindinput="change" show-confirm-bar="{{false}}"/>
+      </label>
+      <view class="field"><text>婚礼进行曲与寄语</text><switch color="#80232a" data-key="music" checked="{{form.music}}" bindchange="change"/></view>
+    </block>
+    <block wx:else>
+      <view class="hint">照片选填，留空处使用喜字和花纹。请上传已获同意的合影，封面建议两人居中。</view>
+      <view class="grid">
+        <view wx:for="{{slots}}" wx:key="key" class="cell">
+          <button class="slot" data-key="{{item.key}}" bindtap="pick" disabled="{{busy}}">
+          <image wx:if="{{urls[item.key]}}" src="{{urls[item.key]}}" mode="aspectFit"/>
+          <view wx:else class="add">＋</view>
+          <view>{{item.label}}</view><view class="small">{{item.ratio}} · {{urls[item.key]?'更换':'上传'}}</view>
+          </button>
+          <button class="tiny" wx:if="{{urls[item.key]}}" data-key="{{item.key}}" bindtap="removePhoto" disabled="{{busy}}">移除</button>
+        </view>
+      </view>
+    </block>
+    <view class="hint">{{template ? '模板可以留空部分资料。修改模板不会影响已生成的请帖。' : '保存后请到管理页开放分享，并分别给两位新人发码。'}}</view>
+    <view class="actions">
+      <button class="outline" bindtap="preview" disabled="{{busy}}">预览</button>
+      <button class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="save">{{template?'保存模板':source?'生成请帖':'保存修改'}}</button>
+    </view>
+  </block>
+</view>

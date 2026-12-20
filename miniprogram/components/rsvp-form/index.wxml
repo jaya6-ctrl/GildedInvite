@@ -1,0 +1,46 @@
+<view class="rsvp {{theme==='jade'?'jade':''}}">
+  <view class="heading">
+    <text class="title">赴宴回执</text>
+    <view class="rule"></view>
+    <view class="stamp" aria-hidden="true"><image class="seal" src="/assets/xi.svg" mode="aspectFit" /></view>
+  </view>
+  <view wx:if="{{error}}" class="note">{{error}}
+    <button class="control retry" bindtap="load">重新加载回执</button>
+  </view>
+  <view wx:elif="{{!loaded}}" class="note">正在展开回执…</view>
+  <block wx:else>
+    <block wx:if="{{open}}">
+      <view class="note">{{preview ? '预览试填，内容不会提交或保存。' : '请告知您能否赴约，方便我们留席。'}}</view>
+      <label class="row">
+        <text>称呼</text>
+        <input class="name" value="{{name}}" bindinput="inputName" maxlength="16" cursor-spacing="32" disabled="{{busy}}" placeholder="亲友熟悉的名字" placeholder-class="placeholder" />
+      </label>
+      <view class="row">
+        <text>出席</text>
+        <view class="choices" aria-role="radiogroup">
+          <button class="control choice {{attending?'selected':''}}" aria-role="radio" aria-checked="{{attending===1}}" data-value="1" bindtap="choose" disabled="{{busy}}">
+            <view class="dot"></view>欣然赴约
+          </button>
+          <button class="control choice {{attending?'':'selected'}}" aria-role="radio" aria-checked="{{attending===0}}" data-value="0" bindtap="choose" disabled="{{busy}}">
+            <view class="dot"></view>遗憾缺席
+          </button>
+        </view>
+      </view>
+      <view class="row" wx:if="{{attending}}">
+        <text>人数（含本人）</text>
+        <view class="steps">
+          <button class="control step" data-step="-1" disabled="{{guests<=1 || busy}}" bindtap="adjust" aria-label="减少人数">−</button>
+          <text class="quantity">{{guests}}</text>
+          <button class="control step" data-step="1" disabled="{{guests>=8 || busy}}" bindtap="adjust" aria-label="增加人数">＋</button>
+        </view>
+      </view>
+      <button class="control send" disabled="{{busy}}" loading="{{busy}}" bindtap="submit">{{preview?'完成试填':stored?'更新回执':'发送回执'}}</button>
+      <view wx:if="{{!preview}}" class="privacy">自愿填写，仅本场新人及管理员可查看。<view>可用同一微信修改或撤回。</view></view>
+    </block>
+    <view class="note" wx:else>这份请帖已停止接收回执。</view>
+    <view class="result" wx:if="{{stored || message}}">
+      <text>{{message || '已提交回执'}}</text>
+      <button class="control withdraw" wx:if="{{stored && !preview}}" disabled="{{busy}}" bindtap="withdraw">撤回回执</button>
+    </view>
+  </block>
+</view>

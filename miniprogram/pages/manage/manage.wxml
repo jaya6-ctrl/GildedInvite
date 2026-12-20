@@ -1,0 +1,44 @@
+<view class="desk">
+  <block wx:if="{{item}}">
+    <view class="headline">{{item.bride}} · {{item.groom}}</view>
+    <view class="hint">{{item.date}}　{{item.published?'已开放分享':'尚未开放'}}</view>
+    <button wx:if="{{item.published}}" class="primary" bindtap="open">查看请帖</button>
+    <view class="small share-tip" wx:if="{{item.published}}">打开请帖后，点右上角「···」转发给朋友或分享到朋友圈。</view>
+    <block wx:if="{{item.slots}}">
+      <view class="actions">
+        <button wx:if="{{!item.published}}" class="outline" bindtap="edit">编辑与预览</button>
+        <button class="{{item.published?'outline':'primary'}}" bindtap="publish" disabled="{{busy}}">{{item.published?'暂停分享':'开放分享'}}</button>
+      </view>
+      <view class="group">
+        <view class="subhead">两位新人</view>
+        <view class="small">请用原有微信私聊核实身份。收到对方的核对号后，再批准对应的申请。</view>
+        <view wx:for="{{item.slots}}" wx:for-item="slot" wx:key="role" class="field">
+          <view>{{roleName[slot.role]}} · {{slot.role==='bride'?item.bride:item.groom}}<view class="status">{{states[slot.status]}}</view></view>
+          <view class="lineup">
+            <button class="tiny soft" wx:if="{{slot.status!=='empty'}}" data-label="{{slot.status==='pending'?'拒绝':slot.status==='issued'?'撤销':'解绑'}}" data-role="{{slot.role}}" data-ref="{{slot.ref}}" bindtap="clear">{{slot.status==='pending'?'拒绝':slot.status==='issued'?'撤销':'解绑'}}</button>
+            <button class="tiny" wx:if="{{slot.status==='pending'}}" bindtap="approve" data-role="{{slot.role}}" data-ref="{{slot.ref}}">核对并批准</button>
+            <button class="tiny" wx:if="{{slot.status==='empty'||slot.status==='issued'}}" data-role="{{slot.role}}" data-ref="{{slot.ref}}" bindtap="issue">{{slot.status==='empty'?'生成绑定码':'重新发码'}}</button>
+          </view>
+        </view>
+        <view wx:if="{{ticket}}" class="well">
+          <view class="small">{{roleName[ticket.role]}}专用 · 一次有效，离开后不再展示</view>
+          <view class="code">{{ticket.formatted}}</view>
+          <image wx:if="{{ticket.image}}" class="qr" src="{{ticket.image}}" show-menu-by-longpress mode="aspectFit"/>
+          <view class="actions">
+            <button class="primary" bindtap="copy">复制绑定码</button>
+            <button class="outline" bindtap="qr" loading="{{busy}}" disabled="{{busy}}">生成小程序码</button>
+          </view>
+          <button class="link" bindtap="closeCode" disabled="{{busy}}">收起</button>
+        </view>
+      </view>
+    </block>
+    <view class="group">
+      <view class="between"><view class="subhead">赴宴回执</view><button class="tiny" bindtap="load">刷新</button></view>
+      <view class="well"><text class="total">{{count}}</text> 位赴宴　·　{{present}} 份确认　·　{{replies.length-present}} 份缺席</view>
+      <view class="empty" wx:if="{{!replies.length}}">暂未收到回执</view>
+      <view class="field" wx:for="{{replies}}" wx:key="index"><view>{{item.name}}</view><view class="lineup"><text>{{item.attending?item.guests+' 位':'遗憾缺席'}}</text><button class="tiny soft" wx:if="{{item.key}}" disabled="{{busy}}" data-index="{{index}}" bindtap="removeReply">删除</button></view></view>
+    </view>
+    <button class="link soft" wx:if="{{!item.slots}}" bindtap="leave">解除我的绑定</button>
+  </block>
+  <view class="empty" wx:else>{{error || '正在查看婚礼…'}}</view>
+</view>

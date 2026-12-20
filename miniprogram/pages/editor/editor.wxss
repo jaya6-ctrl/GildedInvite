@@ -1,0 +1,16 @@
+@import "../../lib/desk.wxss";
+.sample { position:relative; text-align:center; padding:48rpx 15rpx; background:linear-gradient(150deg,#a43028,#61151b); color:#ffe3b3; border-radius:8rpx; }
+.ribbon { position:absolute; bottom:0; left:0; width:100%; height:130rpx; opacity:.55; }
+.sample-names { font:38rpx/1.6 var(--song); word-break:break-all; }
+.sample-date { font:26rpx/1.6 Georgia,serif; margin-top:8rpx; letter-spacing:5rpx; }
+.jade {background:#20504a; border-color:#20504a;}
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20rpx; }
+.slot { padding:18rpx 12rpx; color:var(--red); background:#f3e9d9; width:100%; line-height:1.6; font-size:28rpx; }
+.slot image,.add { width:100%; height:230rpx; display:block; margin-bottom:15rpx; }
+.add { line-height:230rpx; font-size:68rpx; font-weight:300; color:#ac7652; }
+
+
+.cell { background:#f3e9d9; }
+.cell .tiny { min-height:64rpx; width:100%; color:var(--muted); }
+.cell .slot { padding-bottom:4rpx; }
+.reply-example { padding:48rpx 0 32rpx; border-bottom:1px solid var(--line); }

@@ -1,0 +1,193 @@
+<page-meta page-style="{{musicPanel ? 'overflow:hidden' : ''}}" />
+<view wx:if="{{!ready}}" class="waiting">
+  <image src="/assets/xi.svg" mode="aspectFit"/>
+  <text>{{error || '正在展开喜帖'}}</text>
+  <button wx:if="{{error && !single}}" bindtap="back">返回</button>
+</view>
+<view wx:else class="wedding {{event.theme}} {{event.original ? '' : 'fitted'}} {{single ? 'timeline' : ''}} {{reading && !darkPaper ? 'reading' : ''}} {{turning ? 'turning' : ''}} {{leaving ? 'leaving' : ''}} {{playing ? 'playing' : ''}}" style="{{metrics}}">
+  <!-- 封面也是长页的起点。点按和直接上滑都能阅读。 -->
+  <view class="cover" bindtap="open" bindtouchstart="beginSwipe" bindtouchend="endSwipe">
+    <image class="portrait" src="{{event.photos.cover || '/assets/lattice.svg'}}" mode="{{event.original?'aspectFill':'aspectFit'}}" aria-label="左侧{{event.left}}，右侧{{event.right}}" />
+    <image wx:if="{{!event.photos.cover}}" class="demo-xi" src="/assets/xi.svg" mode="aspectFit"/>
+    <view class="shade"></view>
+    <view class="moon" aria-hidden="true">
+      <image class="lattice" src="/assets/lattice.svg" mode="aspectFit" />
+    </view>
+    <image class="gold-silk" src="/assets/silk.svg" mode="scaleToFill" aria-hidden="true" />
+    <view class="title">
+      <view class="calligraphy">
+        <image class="ink-title" src="/assets/title.png" mode="aspectFit" aria-label="喜帖" />
+        <image class="ink-title gilding" src="/assets/title.png" mode="aspectFit" aria-hidden="true" />
+      </view>
+      <text class="script">Wedding Invitation</text>
+    </view>
+    <view class="dedication">
+      <view class="names {{event.left.length+event.right.length>8?'compact':''}}">
+        <text class="bride">{{event.left}}</text>
+        <image class="double" src="/assets/xi.svg" mode="aspectFit" />
+        <text class="groom">{{event.right}}</text>
+      </view>
+      <text class="cover-date">{{coverDate}}</text>
+      <view wx:if="{{event.original}}" class="demo-badge">示例模板 · 虚构资料</view>
+    </view>
+    <button class="unfold" hover-class="pressed" aria-label="开启喜帖，查看婚宴时间和地点">
+      <text>轻启喜帖</text>
+      <view class="chevron"></view>
+    </button>
+  </view>
+
+  <view class="paper" id="letter">
+    <view class="leaf-edge"></view>
+    <view class="manuscript">
+      <view class="invitation">
+        <view id="greeting" class="greeting scene {{scenes.greeting}}">
+          <view class="opening-photo">
+            <view class="window fade {{!event.photos.glance?'art-window':''}}">
+              <image class="glance photo {{!event.photos.glance?'ornament':''}}" src="{{event.photos.glance || '/assets/lattice.svg'}}" mode="aspectFit" data-src="{{event.photos.glance}}"
+                bindtap="preview" aria-role="button" aria-label="放大两人相望的合影"/>
+            </view>
+            <view class="salutation fade">
+              <text class="vertical brush">{{event.heading}}</text>
+              <view class="seal"><image class="seal-xi" src="/assets/xi.svg"/></view>
+            </view>
+          </view>
+          <image class="swallows fade" src="/assets/swallow.png" mode="aspectFit" aria-hidden="true" />
+          <view class="letter-text">
+            <text class="line fade">{{event.first}}</text>
+            <text wx:if="{{event.second}}" class="line fade">{{event.second}}</text>
+          </view>
+        </view>
+
+        <view class="feast inset scene {{scenes.feast}}" id="feast">
+          <view class="detail fade">
+            <view>
+              <text class="detail-title">{{dateText}}</text>
+              <view class="lunar">
+                <text>{{event.weekday}}</text><view wx:if="{{event.lunar}}" class="dot"></view><text>{{event.lunar}}</text>
+              </view>
+            </view>
+            <button wx:if="{{!single && !demo}}" class="utility" hover-class="pressed" bindtap="calendar">
+              <image class="icon" src="/assets/calendar.svg"/>加入日历
+            </button>
+          </view>
+          <view class="detail venue fade">
+            <view>
+              <text class="detail-title">{{event.venue}}</text>
+              <text class="line address">{{event.district}}</text>
+              <text class="line address" user-select>{{event.street}}</text>
+            </view>
+            <view wx:if="{{!single && !demo}}" class="directions">
+              <button wx:if="{{event.mapped}}" class="map" bindtap="navigate" hover-class="pressed">
+                <image class="icon" src="/assets/navigate.svg"/>导航
+              </button>
+              <button class="utility copy" bindtap="copyAddress" hover-class="pressed">
+                <image class="copy-icon" src="/assets/copy.svg"/>复制地址
+              </button>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 两张竖照均按原图比例完整展示，左右错开，互不遮挡。 -->
+      <view id="promise" class="promise scene {{scenes.promise}}">
+        <view class="standing fade">
+          <image class="together photo {{!event.photos.together?'ornament':''}}" src="{{event.photos.together || '/assets/xi.svg'}}" mode="aspectFit" data-src="{{event.photos.together}}"
+            bindtap="preview" aria-role="button" aria-label="放大新人并肩合影" />
+        </view>
+        <view class="until fade" wx:if="{{days !== null && days >= 0}}">
+          <block wx:if="{{days > 0}}">
+            <text class="line">距离婚礼还有</text>
+            <view class="count"><text class="number">{{days}}</text>天</view>
+          </block>
+          <text wx:else class="today brush">今日大喜</text>
+        </view>
+        <view class="until fade" wx:else><text class="today brush">岁岁相伴</text></view>
+        <view class="vow-photo fade" data-src="{{event.photos.hands}}" bindtap="preview" aria-role="button" aria-label="放大牵手照">
+          <image class="hands photo {{!event.photos.hands?'ornament':''}}" src="{{event.photos.hands || '/assets/lattice.svg'}}" mode="aspectFit" />
+        </view>
+        <image class="thread fade" src="/assets/thread.svg" mode="scaleToFill" aria-hidden="true" />
+        <block wx:if="{{playing}}">
+          <view class="knot" wx:for="{{cue}}" wx:key="time" aria-hidden="true"></view>
+        </block>
+      </view>
+
+      <view wx:if="{{previewReply || (canReply && days !== null && days >= 0)}}" id="rsvp" class="rsvp-section inset scene {{scenes.rsvp}}">
+        <view class="fade">
+          <rsvp-form share-id="{{replyId}}" preview="{{previewReply}}" theme="{{event.theme}}" bind:layoutchange="measureScenes" />
+        </view>
+      </view>
+
+      <view id="closing" class="closing {{event.photos.spring?'':'short'}} scene {{scenes.closing}}">
+        <view class="farewell">
+          <view class="brush final-word" aria-label="{{event.ending}}">
+            <text wx:for="{{endChars}}" wx:key="index" class="glyph fade">{{item}}</text>
+          </view>
+          <text class="line sign fade">{{event.sign}}</text>
+        </view>
+        <view class="end-portrait {{!event.photos.spring?'art-end':''}} scene {{scenes.portrait}}" id="portrait">
+          <image class="spring photo fade {{!event.photos.spring?'ornament':''}}" src="{{event.photos.spring || '/assets/swallow.png'}}" mode="aspectFit" data-src="{{event.photos.spring}}"
+            bindtap="preview" aria-role="button" aria-label="放大新人手持喜联合影" />
+          <image class="closing-silk fade" src="/assets/silk.svg" mode="scaleToFill" aria-hidden="true" />
+        </view>
+      </view>
+      <view class="footer">
+        <button class="jump" bindtap="top" hover-class="pressed">回到封面</button>
+        <image class="footer-xi" src="/assets/xi.svg" />
+        <button wx:if="{{!single && !demo}}" class="jump" bindtap="navigate" hover-class="pressed">{{event.mapped?'婚宴导航':'复制地址'}}</button>
+        <button wx:elif="{{!single}}" class="jump" bindtap="back">返回</button>
+        <text wx:else class="jump">敬候光临</text>
+      </view>
+    </view>
+  </view>
+  <!-- 换句时重放一束边光。花瓣只经过两侧，暂停音乐时静止。 -->
+  <view class="air" aria-hidden="true">
+    <view class="glow left-glow"></view>
+    <view class="glow right-glow"></view>
+    <view class="petal bloom-a"></view>
+    <view class="petal bloom-b"></view>
+    <view class="petal bloom-c"></view>
+    <view class="petal bloom-d"></view>
+    <block wx:if="{{playing}}">
+      <view wx:for="{{cue}}" wx:key="time" class="light {{line % 2 ? 'east' : 'west'}}"></view>
+    </block>
+  </view>
+  <view class="mast {{turning && !reading ? 'passing' : ''}}">
+    <button wx:if="{{back && !single}}" class="return" bindtap="back" aria-label="返回">‹</button>
+    <button wx:if="{{event.music}}" class="sound" bindtap="toggleSound" hover-class="pressed" aria-label="{{playing ? '暂停音乐并静音' : '播放音乐'}}">
+      <view class="disc">
+        <image class="note-icon" src="{{sound ? '/assets/note.svg' : '/assets/muted.svg'}}" />
+      </view>
+    </button>
+    <button wx:if="{{playing}}" class="caption" hover-class="pressed" bindtap="showMusic" aria-label="查看全部寄语，选句播放">
+      <block wx:if="{{captions && cue.length && !folded}}">
+        <view class="words" wx:for="{{cue}}" wx:key="time">
+          <text class="phrase {{lineEnding ? 'softening' : ''}}">{{item.text}}</text>
+        </view>
+      </block>
+      <view wx:else class="waves"><view class="bar"></view><view class="bar"></view><view class="bar"></view><view class="bar"></view></view>
+      <view class="more"></view>
+    </button>
+  </view>
+
+  <view wx:if="{{musicPanel}}" class="overlay">
+    <view class="veil" bindtap="closeMusic" catchtouchmove="noop"></view>
+    <view class="listening">
+      <image class="branch" mode="aspectFit" src="/assets/bamboo.svg" aria-hidden="true" />
+      <button class="close" aria-label="收起寄语" bindtap="closeMusic" hover-class="pressed">×</button>
+      <text class="track">{{trackTitle}}</text>
+      <scroll-view scroll-y class="verses" scroll-into-view="verse-{{line > 2 ? line - 2 : 0}}"
+        scroll-with-animation="{{true}}" show-scrollbar="{{false}}">
+        <button wx:for="{{lines}}" wx:key="time" id="verse-{{index}}" class="verse {{line === index ? 'sung' : ''}}"
+          data-index="{{index}}" hover-class="pressed" bindtap="seekLine">{{item.text}}</button>
+      </scroll-view>
+      <text class="tip">轻点一句，听到这里</text>
+      <view class="controls">
+        <button class="control" bindtap="toggleCaptions" hover-class="pressed">{{captions ? '隐藏字幕' : '显示字幕'}}</button>
+        <button class="play-btn" bindtap="toggleSound" hover-class="pressed" aria-label="{{playing ? '暂停' : '继续播放'}}">
+          <view class="{{playing ? 'pause' : 'resume'}}"></view>
+        </button>
+        <button class="control" bindtap="closeMusic" hover-class="pressed">继续阅帖</button>
+      </view>
+    </view>
+  </view>
+</view>

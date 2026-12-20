@@ -1,0 +1,10 @@
+@import "../../lib/desk.wxss";
+.total { font:56rpx/1.2 Georgia,serif; color:var(--red); }
+.qr { width:370rpx; height:370rpx; display:block; margin:20rpx auto; }
+.code {margin-top:18rpx; font-size:30rpx; letter-spacing:2rpx;}
+.headline {word-break:break-all;}
+
+
+.share-tip { margin-top:16rpx; }
+.field > .lineup { flex-shrink:0; }
+.field > view:first-child { min-width:0; word-break:break-all; }

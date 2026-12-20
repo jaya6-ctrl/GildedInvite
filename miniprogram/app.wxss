@@ -1,0 +1,14 @@
+page { background: #55151b; }
+view, button, text, image { box-sizing: border-box; }
+button {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font-size: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+button::after { border: 0; }
+button:focus-visible { outline: 2px solid currentColor; }

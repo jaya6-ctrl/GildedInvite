@@ -1,0 +1,18 @@
+@import "../../lib/desk.wxss";
+@import "../invite/fonts.wxss";
+.home { text-align:center; overflow:hidden; padding-top:5vh; }
+.hello { font:39rpx/1.6 'WeddingSong',serif; letter-spacing:7rpx; color:var(--red); }
+.envelope { position:relative; display:block; width:94%; height:clamp(500rpx,43vh,758rpx); margin:54rpx auto 0; text-align:center; overflow:visible; color:#ffe4b1; font-family:var(--song); }
+.paper { position:absolute; top:0; left:5%; width:90%; height:88%; background:radial-gradient(ellipse at 36% 34%,#b74032,#76171d 78%); box-shadow:0 4rpx 32rpx #51231b24; border-radius:9rpx; animation:lift 1.28s ease-out; }
+.paper::after { content:"";position:absolute;inset:13rpx;border:1px solid #dbaf70; border-radius:5rpx; }
+.writing { display:block; width:58%; height:39%; margin:7% auto 0; }
+.letter { display:block; font:38rpx/1.2 Lettering,cursive; }
+.silk { position:absolute; bottom:13%; left:0; width:100%; height:40%; }
+.fold { position:absolute; left:0; bottom:0; width:100%; height:46%; clip-path:polygon(0 0,50% 33%,100% 0,100% 100%,0 100%); background:linear-gradient(150deg,#a22d28,#661217 52%,#822329); border-radius:8rpx; }
+.mark { position:absolute; top:67%; left:50%; transform:translate(-50%,-50%); display:flex;align-items:center; justify-content:center; width:102rpx;height:102rpx;border:1px solid #f0c487;border-radius:50%;background:#8a2121;box-shadow:0 0 0 6rpx #6e171a,0 0 0 8rpx #cd9458; }
+.mark image {width:58%; height:58%;}
+.open { position:absolute; bottom:9%; width:100%; letter-spacing:6rpx; font-size:29rpx; }
+.swallow { width:100%; margin:-48rpx 0 0 -84rpx; height:202rpx; display:block; position:relative; pointer-events:none; }
+.home .hint { margin:26rpx 0 0; font-size:25rpx; }
+@keyframes lift {from {opacity:.45;transform:translateY(12%);} to{opacity:1;transform:translateY(0);}}
+@media(prefers-reduced-motion:reduce){.paper{animation:none;}}

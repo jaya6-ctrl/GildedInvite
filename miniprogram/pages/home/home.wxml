@@ -1,0 +1,20 @@
+<view class="desk home">
+  <view class="hello">一纸喜帖，静候佳期</view>
+  <button class="envelope" bindtap="example" aria-label="欣赏示例请帖">
+    <view class="paper">
+      <image class="writing" src="/assets/title.png" mode="aspectFit"/>
+      <text class="letter">Wedding Invitation</text>
+      <image class="silk" src="/assets/silk.svg" mode="scaleToFill"/>
+    </view>
+    <view class="fold"></view>
+    <view class="mark"><image src="/assets/xi.svg" mode="aspectFit"/></view>
+    <view class="open">欣赏示例请帖　›</view>
+  </button>
+  <image class="swallow" src="/assets/swallow.png" mode="aspectFit" aria-hidden="true"/>
+  <view class="actions">
+    <button class="primary" bindtap="desk">我的婚礼</button>
+    <button class="outline" bindtap="bind">新人绑定</button>
+  </view>
+  <view class="hint">亲友请直接点开新人分享的请帖，无需绑定。</view>
+  <button class="link soft" bindtap="privacy">使用与隐私说明</button>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#55151b",
+  "backgroundColorBottom": "#60171c",
+  "usingComponents": { "rsvp-form": "/components/rsvp-form/index" }
+}

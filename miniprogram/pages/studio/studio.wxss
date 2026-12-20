@@ -1,0 +1,11 @@
+@import "../../lib/desk.wxss";
+.banner { position:relative; padding:20rpx 0 38rpx; overflow:hidden; }
+.banner image { position:absolute; width:320rpx; height:110rpx; right:-8rpx; bottom:12rpx; }
+.banner .small { margin-top:12rpx; }
+.book { width:76rpx; height:108rpx; flex:none; background:linear-gradient(120deg,#a33730,#70171d); border:1px solid #b88952; border-radius:3rpx; display:flex; align-items:center; justify-content:center; margin-right:22rpx; }
+.book.jade {background:#21564f;}
+.book image {width:45%;height:50%;}
+.desc { min-width:0; margin-right:10rpx; }
+.make { margin-top:20rpx; }
+.well { margin-top:14rpx; }
+.code { height:90rpx;letter-spacing:2rpx; font-size:32rpx; }

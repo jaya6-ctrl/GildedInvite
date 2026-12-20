@@ -1,0 +1,56 @@
+<view class="desk">
+  <block wx:if="{{bind}}">
+    <view class="headline">新人绑定</view>
+    <view class="hint">请使用管理员私发给你的专属码。亲友浏览请帖无需绑定。</view>
+    <view class="well">
+      <input class="code" value="{{code}}" bindinput="input" maxlength="22" placeholder="填写 16 位绑定码"/>
+    </view>
+    <view class="hint">一人一码，24 小时内有效。申请后请把核对号私发给管理员，等待确认。</view>
+    <button class="primary" bindtap="apply" loading="{{busy}}" disabled="{{busy}}">提交绑定申请</button>
+    <button class="link" bindtap="toggleBind">查看我的婚礼</button>
+  </block>
+  <block wx:elif="{{error}}">
+    <view class="empty">{{error}}</view><button class="outline" bindtap="load">重新加载</button>
+  </block>
+  <view wx:elif="{{!loaded}}" class="empty">正在打开婚礼簿…</view>
+  <block wx:else>
+    <view class="banner">
+      <view class="headline">{{admin ? '喜帖工作室' : '我的婚礼'}}</view>
+      <view class="small">{{admin ? '请帖与模板各自保存' : '与你的微信绑定的请帖'}}</view>
+      <image src="/assets/swallow.png" mode="aspectFit"/>
+    </view>
+    <view class="tabs" wx:if="{{admin}}">
+      <button class="tab {{tab==='invite'?'active':''}}" data-tab="invite" bindtap="switchTab">请帖</button>
+      <button class="tab {{tab==='template'?'active':''}}" data-tab="template" bindtap="switchTab">模板</button>
+      <button class="tab {{tab==='pending'?'active':''}}" data-tab="pending" bindtap="switchTab">待确认 {{pending}}</button>
+    </view>
+    <view wx:if="{{tab==='template'}}" class="actions">
+      <button class="primary" bindtap="newTemplate">新建模板</button>
+      <button class="outline" bindtap="seed" loading="{{busy}}" disabled="{{busy}}">导入示例请帖</button>
+    </view>
+    <view wx:for="{{list}}" wx:key="id" class="listrow">
+      <view class="between" data-index="{{index}}" bindtap="select" aria-role="button">
+        <view class="lineup">
+          <view class="book {{item.theme}}"><image src="/assets/xi.svg" mode="aspectFit"/></view>
+          <view class="desc">
+            <view class="row-title">{{item.name}}</view>
+            <view class="meta" wx:if="{{item.bride || item.groom || item.date}}">{{item.bride}} {{item.groom}}　{{item.date}}</view>
+            <view wx:if="{{item.slots}}" class="small">
+              <text wx:for="{{item.slots}}" wx:for-item="slot" wx:key="role">{{roleName[slot.role]}} · {{states[slot.status]}}　</text>
+            </view>
+            <view wx:elif="{{item.role}}" class="status">{{roleName[item.role]}} · {{states[item.status]}}</view>
+          </view>
+        </view>
+        <view wx:if="{{item.status==='pending' && !admin}}" class="status">撤回 ›</view>
+        <view wx:elif="{{item.kind==='invite'}}" class="status">{{item.published?'分享中':'未开放'}} ›</view>
+        <view wx:else class="status">编辑 ›</view>
+      </view>
+      <view wx:if="{{item.pin}}" class="well">核对号 <text user-select>{{item.pin}}</text> · 请私发管理员</view>
+      <button class="outline make" wx:if="{{item.kind==='template'}}" bindtap="generate" data-id="{{item.id}}">用此模板生成请帖</button>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">{{tab==='pending'?'暂无待确认的绑定申请':tab==='template'?'先新建一个模板，或导入示例请帖。':admin?'在模板中选择「生成请帖」即可创建。':'还没有绑定婚礼。'}}</view>
+    <button class="link" bindtap="load">刷新状态</button>
+    <button wx:if="{{!admin}}" class="primary" bindtap="toggleBind">绑定我的婚礼</button>
+    <button class="link soft" bindtap="copyId">复制我的账号标识</button>
+  </block>
+</view>

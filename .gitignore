@@ -1,0 +1,50 @@
+# --- 操作系统 / 编辑器 ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- 微信开发者工具私有配置 ---
+# 该文件会覆盖 project.config.json，通常包含本机调试设置，不提交。
+project.private.config.json
+miniprogram/miniprogram_npm/
+miniprogram_npm/
+
+# --- 环境变量与证书（.env.example 仅作占位，可提交） ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.cer
+*.crt
+
+# --- 依赖 ---
+node_modules/
+cloudfunctions/**/node_modules/
+
+# --- 打包产物 / 部署压缩包 / 覆盖率 ---
+artifacts/
+dist/
+build/
+release/
+coverage/
+test-results/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# --- 日志 ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "编辑喜帖",
+  "usingComponents": { "rsvp-form": "/components/rsvp-form/index" },
+  "navigationBarBackgroundColor": "#fbf6ec",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#fbf6ec",
+  "enableShareAppMessage": false,
+  "enableShareTimeline": false
+}

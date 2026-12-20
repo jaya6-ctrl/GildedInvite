@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/invite/invite",
+    "pages/studio/studio",
+    "pages/editor/editor",
+    "pages/manage/manage"
+  ],
+  "window": {
+    "backgroundColor": "#55151b",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#55151b",
+    "navigationBarTitleText": "一纸鎏金",
+    "navigationBarTextStyle": "white",
+    "pageOrientation": "portrait"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
